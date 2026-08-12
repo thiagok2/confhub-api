@@ -14,8 +14,13 @@ function listar(req, res) {
     resultado = resultado.filter((e) => e.cidade.toLowerCase() === cidade);
   }
 
-  if (req.query.disponiveis === "true") {
-    resultado = resultado.filter((e) => vagasRestantes(e) > 0);
+  if (req.query.disponiveis !== undefined) {
+    const disp = String(req.query.disponiveis).toLowerCase();
+    if (disp === "true" || disp === "1") {
+      resultado = resultado.filter((e) => vagasRestantes(e) > 0);
+    } else if (disp === "false" || disp === "0") {
+      resultado = resultado.filter((e) => vagasRestantes(e) <= 0);
+    }
   }
 
   res.json(resultado.map((e) => ({ ...e, vagasRestantes: vagasRestantes(e) })));
