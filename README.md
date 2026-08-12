@@ -1,3 +1,7 @@
+## TODO
+
+melhorar o readme.md
+
 # ConfHub API
 
 Backend REST de gestão de eventos acadêmicos: eventos, palestrantes, inscrições e
